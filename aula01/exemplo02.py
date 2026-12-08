@@ -1,22 +1,25 @@
 import pandas as pd
 
-#import install openpyxl para rodar o excel
-
-df_vendas = pd.read_excel('./aula01/vendas_eletronicos.xlsx')
+#Recebendo os dados
+df_vendas = pd.read_excel('./aula02/vendas_eletronicos.xlsx')
 print(df_vendas.head(10))
 
-#print('\nMaior Faturamento: ')
-print(df_vendas['Faturamento Total (R$)'].max())
+#Exibindo 2 colunas ao mesmo tempo (mais de uma série)
+print('\nMaior Faturamento: ')
+print(df_vendas[['Produto','Faturamento Total (R$)']])
 
-print('\nMenor Faturamento: ')
+print('\nTotal Faturamento: ')
+print(f'Total: R$ {df_vendas['Faturamento Total (R$)'].sum()}')
+
+print('\nMenor valor de Faturamento: ')
 print(df_vendas['Faturamento Total (R$)'].min())
 
-print('\nMedia Faturamento: ')
-print(df_vendas['Faturamento Total (R$)'].mean())
+print('\nMaior Faturamento: ')
+print(df_vendas[['Produto','Faturamento Total (R$)']].max())
 
-print('\nSoma do Faturamento')
-print(df_vendas['Faturamento Total (R$)'].sum())
+print('\nMédia Faturamento: ')
+print(f'Total:R${round(df_vendas['Faturamento Total (R$)'].mean(),2)}')
 
-print('\nProdutos com faturamento acima da média')
-
-
+#FILTRANDO SATISFAÇÃO PARA VER OS PRODUTOS ALTOS
+print('\nProdutos nível de Satisfação Alto')
+print(f'Produto com números de satisfação alto: {df_vendas[df_vendas['Satisfacao']=='ALTO']}')
